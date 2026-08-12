@@ -1,10 +1,32 @@
 // SPDX-License-Identifier: MIT
-pragma solidity  ^0.8.36;
-contract SimpleStorage{
-//Basic Tyes:boolean,unit int, address, bytes
-uint favoriteNumber = 88;
-//example code from tutorial
-//string favoriteNumberUInText = "88"
-//int256 favoreInt = -88;
-//address myAddress = 0x918bD1E4E96E710Aa1597eB9C4f3e8f5a5418090;
-//bytes32 favoriteBytes32 = "cat";
+pragma solidity ^0.8.36;
+
+contract SimpleStorage {
+    // State variables
+    uint256 public favoriteNumber;
+
+    // Struct definition
+    struct Person {
+        uint256 favoriteNumber;
+        string name;
+    }
+
+    // Array of structs
+    Person[] public listOfPeople;
+
+    // Function to store a favorite number
+    function store(uint256 _favoriteNumber) public {
+        favoriteNumber = _favoriteNumber;
+    }
+
+    // Function to retrieve the favorite number
+    function retrieve() public view returns (uint256) {
+        return favoriteNumber;
+    }
+
+    // Function to add a person
+    function addPerson(string memory _name, uint256 _favoriteNumber) public {
+        listOfPeople.push(Person(_favoriteNumber, _name));
+    }
+}
+
